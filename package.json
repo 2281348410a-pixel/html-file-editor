@@ -1,0 +1,60 @@
+{
+  "name": "html-file-editor",
+  "description": "HTML文件编辑器 - 上传HTML文件，直接在预览中点击文字即可原地编辑，修改后下载",
+  "author": "2281348410a-pixel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder",
+    "electron:build:mac": "vite build && electron-builder --mac --x64 --arm64",
+    "electron:build:mac:dir": "vite build && electron-builder --mac --arm64 --dir",
+    "electron:build:win": "vite build && electron-builder --win --x64",
+    "electron:build:win:dir": "vite build && electron-builder --win --x64 --dir",
+    "electron:build:linux": "vite build && electron-builder --linux --x64"
+  },
+  "build": {
+    "appId": "com.ltl.htmlfileeditor",
+    "productName": "HTML文件编辑器",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": ["dmg", "zip"],
+      "artifactName": "${productName}-${version}-mac.${ext}"
+    },
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "${productName}-${version}-win.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "artifactName": "${productName}-${version}-linux.${ext}"
+    }
+  },
+  "dependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "concurrently": "^9.2.1",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "vite": "^5.4.0",
+    "wait-on": "^8.0.4"
+  }
+}
